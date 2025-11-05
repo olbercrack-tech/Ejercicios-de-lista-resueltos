@@ -1,0 +1,11 @@
+{
+  "seccion": "T1T3",
+  "trayecto": "Trayecto 1 PNF / Trayecto 3 TSU",
+  "trimestre": "2025-3",
+  "estudiantes": ["Olberth Alvarez"],
+  "total": 19,
+  "ultima_actualizacion": "2025-10-31",
+  "temas_activos": [
+    "listas"
+  ]
+}

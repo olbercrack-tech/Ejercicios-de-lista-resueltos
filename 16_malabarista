@@ -1,0 +1,31 @@
+#Crea una función que reciba una lista de números y realice el truco del malabarista: toma el último elemento y lo pone al inicio. Repite 3 veces.
+
+malabares1=([1, 2, 3, 4, 5])     # [3, 4, 5, 1, 2]
+malabares2=([10, 20, 30])         # [30, 10, 20]
+malabares3=([1])                  # [1]
+
+print("------pruEBA 1------")
+Numero_de_rotacion= 3
+Numero_de_rotacion2= 1
+
+for  i in range(Numero_de_rotacion):
+    Ultimo=malabares1.pop()
+    inicio=malabares1.insert(0,Ultimo)
+    print(malabares1)
+
+    print(f"Resultado final:,{malabares1}")
+
+print("------pruEBA 2 ------")
+
+for i in range(Numero_de_rotacion2):
+    Ultimo=malabares2.pop()
+    inicio=malabares2.insert(0,Ultimo)
+    print(malabares2)
+    print(f"EL resultado final:,{malabares2}")
+print("------pruEBA 3 ------")
+
+for i in range(Numero_de_rotacion2):
+    print(malabares3)
+    print(f"Resultado final es:,{malabares3}")
+
+

@@ -1,0 +1,27 @@
+#Crea una función que genere 3 símbolos aleatorios. Determina si ganaste: 3 iguales = Jackpot, 2 iguales = Premio menor, todos diferentes = Sin premio.
+
+print("------------Maquina tragamonedas----------")
+import random
+simbolos_posibles = ["🍒", "🍋", "🔔", "💎", "7️⃣"]
+
+simbolo1=random.choices(simbolos_posibles,)
+simbolo2=random.choices(simbolos_posibles,)
+simbolo3=random.choices(simbolos_posibles,)
+
+resultado = [simbolo1, simbolo2, simbolo3]
+    
+    
+print(" Resultado:",(resultado))
+    
+    
+max_count = resultado.count(simbolo1)
+    
+if max_count == 3:
+        print("Jackpot Ganaste en hora buena")
+elif max_count == 2 or resultado.count(simbolo2) == 2 or resultado.count(simbolo3) == 2:
+        print("Chale wey ganastes el premio menor")
+else:
+     print("No ganastes nada, suerte para la proxima: ")
+
+
+

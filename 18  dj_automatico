@@ -1,0 +1,64 @@
+#Crea una función que gestione una cola de reproducción musical: agregar álbumes, reproducir siguiente, agregar urgentes, mostrar próximas 3.
+
+cola = []
+
+while True:
+    print("------ DJ AUTOMÁTICO -------")
+    print("1. Agregar álbum")
+    print("2. Ver cola")
+    print("3. Reproducir siguiente")
+    print("4. Canción urgente")
+    print("5. Salir")
+    
+    opcion = input("Opción: ")
+    
+    if opcion == "1":
+        nombre_album = input("Nombre del álbum: ")
+        
+        
+        canciones = []
+        print(f"\Agregando 5 canciones del álbum '{nombre_album}':")
+        for i in range(1, 6):
+            cancion = input(f"Canción {i}: ")
+            canciones.append(cancion)
+        
+        
+        cola.extend(canciones)
+        print(f" Álbum '{nombre_album}' agregado")
+        print(f" Agregadas {len(canciones)} canciones")
+        
+    elif opcion == "2":
+        print(f"\nCola actual: {len(cola)} canciones")
+        
+        if cola:
+            
+            print(" Próximas 3:")
+            for i, cancion in enumerate(cola[:3], 1):
+                print(f"{i}. {cancion}")
+        else:
+            print(" Cola vacía")
+    
+    elif opcion == "3":
+        if cola:
+            
+            cancion_actual = cola.pop(0)
+            print(f" Reproduciendo: {cancion_actual}")
+            print(f"Cola actual: {len(cola)} canciones")
+        else:
+            print(" No hay canciones en la cola")
+    
+    elif opcion == "4":
+        cancion = input("Nombre de la canción urgente: ")
+        
+        cola.insert(0, cancion)
+        print(f" ¡Canción urgente!")
+        print(f" '{cancion}' agregada al inicio")
+        print(f" Ahora suena: {cancion}")
+        print(f"Cola restante: {len(cola) - 1} canciones")
+    
+    elif opcion == "5":
+        print("¡Hasta la próxima! ")
+        break
+    
+    else:
+        print("Opción no válida")

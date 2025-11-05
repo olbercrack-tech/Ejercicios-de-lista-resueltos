@@ -1,0 +1,100 @@
+#Crea un sistema de inventario para un juego RPG que permita: recoger objetos, verificar cantidad, usar/vender objetos, y organizar alfabéticamente.
+
+inventario = []
+resp=0
+while True:
+    print("-------Menu--------")
+    print("1.recoger objeto")
+    print("2.Ver inventario")
+    print("3.Usar objeto")
+    print("4 organizar inventario")
+    print("5.Salir")
+
+    resp=int(input(""))
+
+    if  resp==1:
+        obj_recogido=input("¿Que recogiste?: ")
+        inventario.append(obj_recogido)
+        print(f"Recogido:{obj_recogido}")
+
+           
+    
+    elif resp==2:
+        print("tus objetos: ")
+        
+        if not inventario:
+            print("tu inventario esta vacio: ")
+
+        else:
+            objetos_unicos= set(inventario)
+            for objeto in objetos_unicos:
+                cantidad= inventario.count(objeto)
+                print(f"- {objeto} x {cantidad}")
+                
+
+                
+    
+    elif resp==3:
+
+        if not inventario:
+            print("tu inventario esta vacio crack: ")
+
+        
+        print("usar el objeto: ")
+        objeto_uso=input("cual objeto usaras: ")
+        inventario.remove(objeto_uso)
+        print(f"Se ha utilizado  el objeto: {objeto_uso}")
+
+    elif resp==4:
+         if not inventario:
+             print("No hay nada para organizar, Inventario Vacio: ")
+
+         else:
+            objeto_unico= sorted(set(inventario))
+
+            for objeto in objeto_unico:
+                cantidad= inventario.count(objeto)
+                print(f"- {objeto} x {cantidad}")
+
+
+
+
+         print(f"\Total de objetos: {len(inventario)}")
+       
+    elif resp==5:
+        print("ADIOS")
+        break
+
+        
+
+    
+       
+       
+ 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

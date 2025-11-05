@@ -1,0 +1,43 @@
+#Tienes ventas mensuales del año. Encuentra qué mes tuvo las ventas más altas, cuál fue su posición, y calcula el promedio anual.
+
+ventas = [1200, 1500, 980, 2100, 1800, 1650, 2300, 1900, 1750, 2000, 2200, 2500]
+meses = ["Ene", "Feb", "Mar", "Abr", "May", "Jun", "Jul", "Ago", "Sep", "Oct", "Nov", "Dic"]
+
+print("---------Analisis de venta---------------")
+print("las ventas por mes: ")
+
+ventas_maxima=max(ventas)
+posicion=ventas.index(ventas_maxima)
+Venta_minima=min(ventas)
+posicion_min=ventas.index(Venta_minima)
+
+Mes_maximo= meses[posicion]
+Mes_minimo= meses[posicion_min]
+promedio_anual=sum(ventas)/ len(ventas)
+Total_anual=sum(ventas)
+
+meses_promedio_alto=0
+meses_promedio_bajo=0
+
+for venta in ventas:
+    if venta >promedio_anual:
+        meses_promedio_alto +=1
+    if venta < promedio_anual:
+        meses_promedio_bajo +=1
+
+print("----------analisis de venta finalizado---------")
+print("")
+
+for i in range(len(meses)):
+    print(f"{meses[i][:3]}: {ventas[i]:,}")
+
+print("\n ANÁLISIS:\n")
+print(f"Mejor mes: {meses[posicion]}")
+print(f"Ventas más altas: ${ventas_maxima:,}")
+print(f"Posición en el año: Mes #{posicion + 1}\n")
+print(f"Peor mes: {meses[posicion_min]}")
+print(f"Ventas más bajas: ${Venta_minima:,}\n")
+print(f" Promedio anual: ${promedio_anual:,.2f}\n")
+print(f"Meses sobre el promedio: {meses_promedio_alto}")
+print(f"Meses bajo el promedio: {meses_promedio_bajo}\n")
+print(f"Total anual: ${Total_anual:,}")
